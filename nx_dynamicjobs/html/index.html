@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toasts" class="toasts"></div>
+
+  <!-- Aviso en pantalla de misión activa -->
+  <div id="missionTracker" class="tracker hidden">
+    <div class="tracker-bar"></div>
+    <div class="tracker-body">
+      <div class="tracker-head">
+        <span id="trkTitle">Misión en curso</span>
+        <span id="trkStep" class="mono-tag cyan">1/2</span>
+      </div>
+      <p id="trkDesc" class="tracker-desc"></p>
+    </div>
+  </div>
+
+  <!-- Solicitud de misión entrante -->
+  <div id="offerPopup" class="offer-card hidden">
+    <div class="offer-top">
+      <div class="row" style="gap:7px">
+        <span class="live-dot"></span>
+        <span id="offerTag" class="mono-tag cyan">NUEVO AVISO</span>
+      </div>
+      <span id="offerSec" class="offer-sec">45s</span>
+    </div>
+    <h3 id="offerTitle">Nueva solicitud</h3>
+    <p id="offerSub" class="offer-sub"></p>
+    <p id="offerDesc" class="muted"></p>
+    <div class="bar-bg thin"><div id="offerBar" class="bar-fg" style="width:100%"></div></div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn btn-primary flex1" id="btnAccept"><kbd>E</kbd> Aceptar</button>
+      <button class="btn btn-danger flex1" id="btnReject"><kbd>Q</kbd> Rechazar</button>
+    </div>
+  </div>
+
+  <!-- Panel del jugador (/misiones) -->
+  <div id="playerOverlay" class="overlay hidden">
+    <div class="player-box surface">
+      <div class="box-head">
+        <div>
+          <h2>Mis misiones</h2>
+          <span id="playerSub" class="muted">En servicio</span>
+        </div>
+        <button class="icon-btn" id="closePlayer" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="playerList" class="box-body"></div>
+    </div>
+  </div>
+
+  <!-- Panel de Administración (/misionesadmin) -->
+  <div id="adminOverlay" class="overlay hidden">
+    <div class="admin-shell surface">
+      <aside class="sidebar">
+        <nav class="nav" id="adminNav">
+          <button class="nav-btn active" data-tab="overview">
+            <i class="fa-solid fa-house"></i>
+            <span>Inicio</span>
+          </button>
+          <button class="nav-btn" data-tab="jobs">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Trabajos</span>
+            <span class="nav-count" id="navCntJobs">0</span>
+          </button>
+          <button class="nav-btn" data-tab="businesses">
+            <i class="fa-solid fa-store"></i>
+            <span>Locales</span>
+            <span class="nav-count" id="navCntBiz">0</span>
+          </button>
+          <button class="nav-btn" data-tab="templates">
+            <i class="fa-solid fa-map-pin"></i>
+            <span>Misiones y Puntos</span>
+            <span class="nav-count" id="navCntPts">0</span>
+          </button>
+        </nav>
+
+        <div class="side-foot">
+          <div class="row" style="gap:6px">
+            <kbd>ESC</kbd>
+            <span class="muted small">Salir</span>
+          </div>
+          <button class="icon-btn" id="closeAdmin" title="Cerrar panel"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="tabTitle">Inicio</h2>
+            <p id="tabSub" class="muted">Actividad desde el último reinicio</p>
+          </div>
+          <button class="btn btn-sm" id="btnRefresh"><i class="fa-solid fa-rotate-right"></i> Recargar</button>
+        </header>
+        <section id="tabContent" class="content"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Ventana de edición -->
+  <div id="modalBg" class="modal-bg hidden">
+    <div class="modal surface">
+      <div class="box-head">
+        <h3 id="modalTitle">Editar</h3>
+        <button class="icon-btn" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modalBody" class="box-body"></div>
+      <div id="modalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
